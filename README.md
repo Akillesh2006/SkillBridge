@@ -86,6 +86,19 @@ A standalone web application built with **React 18 + Vite** located in `/web`.
 - Deployed on Vercel Cloud at `https://skillbridge-app.vercel.app`.
 - Runs independently without interfering with the native Android Gradle project.
 
+### ConstructEd 2026 edition of the web app
+
+The web companion is now a working learning tool instead of a mock-data demo. One loop:
+
+1. **Diagnose**: pick a role (software developer, data analyst, UI/UX designer) and answer five workplace situations.
+2. **Bridge**: each skill is drawn as a span from the student's level to what an entry-level role needs.
+3. **Path**: gaps are ordered into weekly steps; ticking a step moves the level.
+4. **Missions**: write an answer to a realistic task and get feedback on three criteria. A good answer raises the level.
+
+Content lives in `web/src/lib/roles.js`, logic in `web/src/lib/engine.js` (pure functions, no React).
+
+**AI (optional).** `web/api/skillbridge-ai.js` is a Vercel serverless function that calls Gemini for the personalized plan, fresh missions and written feedback. Set `GEMINI_API_KEY` in the Vercel project settings. Without it the app still works with built-in scenarios and a keyword check, and says so in the footer. `api/skillbridge-ai.mjs` re-exports it so the function is found whether the Vercel root is the repo root or `web/`.
+
 ---
 
 ## 🏗️ System Architecture
